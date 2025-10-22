@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Information</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #f0f4f8, #d9f0ff);
+            padding: 2rem;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 3rem;
+            color: #ff4b4b;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 90%;
+            margin: 2rem auto;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: center;
+        }
+
+        th {
+            background-color: #ff4b4b;
+            color: white;
+            font-size: 1.6rem;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:hover {
+            background-color: #ffecec;
+            transition: 0.3s;
+        }
+
+        td {
+            font-size: 1.4rem;
+        }
+
+        @media screen and (max-width: 768px) {
+            table {
+                width: 100%;
+            }
+
+            th, td {
+                padding: 0.8rem;
+                font-size: 1.2rem;
+            }
+
+            h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Donators</h2>
+    <table id="donorTable">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Blood Type</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <h2>Receivers</h2>
+    <table id="receiverTable">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Blood Type</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        function loadCustomers(){
+            const donors = JSON.parse(localStorage.getItem('donors')) || [];
+            const receivers = JSON.parse(localStorage.getItem('receivers')) || [];
+
+            const donorTbody = document.querySelector('#donorTable tbody');
+            donorTbody.innerHTML = '';
+            donors.forEach((d, i) => {
+                donorTbody.innerHTML += `<tr>
+                    <td>${i+1}</td>
+                    <td>${d.name}</td>
+                    <td>${d.age}</td>
+                    <td>${d.bloodType}</td>
+                    <td>${d.date}</td>
+                    <td>${d.action}</td>
+                </tr>`;
+            });
+
+            const receiverTbody = document.querySelector('#receiverTable tbody');
+            receiverTbody.innerHTML = '';
+            receivers.forEach((r, i) => {
+                receiverTbody.innerHTML += `<tr>
+                    <td>${i+1}</td>
+                    <td>${r.name}</td>
+                    <td>${r.age}</td>
+                    <td>${r.bloodType}</td>
+                    <td>${r.date}</td>
+                    <td>${r.action}</td>
+                </tr>`;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCustomers);
+    </script>
+</body>
+</html>
